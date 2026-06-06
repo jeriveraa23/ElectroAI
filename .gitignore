@@ -1,9 +1,9 @@
-# Variables de entorno — NUNCA subir al repositorio
+# Variables de entorno
 .env
 .env.local
 .env.*.local
 
-# Datos sensibles / archivos de negocio
+# Datos sensibles
 api/data/*.xlsx
 api/data/*.csv
 
