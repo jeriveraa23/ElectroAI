@@ -1,6 +1,6 @@
 # ElectroAI
 
-Sistema inteligente de búsqueda de productos y recomendaciones de ventas para distribuidoras de electrónicos. Combina embeddings semánticos de Google Gemini con filtrado colaborativo para ayudar a equipos de ventas a encontrar productos y sugerir compras personalizadas por cliente.
+Sistema inteligente de búsqueda de productos y recomendaciones de ventas para distribuidoras de electrónicos. Combina embeddings semánticos de Google Gemini con filtrado colaborativo para ayudar a encontrar productos y sugerir compras personalizadas por cliente.
 
 ## Características
 
@@ -35,16 +35,16 @@ ElectroAI/
 │   │   │   └── client.py            # ORM y esquemas de pedidos/clientes
 │   │   ├── services/
 │   │   │   ├── embedding_service.py      # Generación y búsqueda de embeddings
-│   │   │   └── recommendation_service.py # Filtrado colaborativo
+│   │   │   └── recommendation_service.py # Sugerencias
 │   │   └── routers/
 │   │       ├── health.py            # Health check
 │   │       ├── products.py          # Búsqueda de productos
 │   │       └── clients.py           # Recomendaciones por cliente
 │   ├── data/
 │   │   ├── init.sql                 # Script de inicialización de la BD
-│   │   ├── productos.xlsx           # Catálogo de productos (~500)
+│   │   ├── productos.xlsx           # Catálogo de productos
 │   │   └── pedidos.xlsx             # Historial de pedidos
-│   ├── main.py                      # Entry point de la API
+│   ├── main.py                      # Punto de entrada de la API
 │   ├── requirements.txt
 │   └── Dockerfile
 ├── frontend/
@@ -88,8 +88,8 @@ DATA_PATH=/app/data
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/tu-usuario/electroai.git
-cd electroai
+git clone https://github.com/jeriveraa23/ElectroAI.git
+cd ElectroAI
 
 # Configurar variables de entorno
 cp .env.example .env
@@ -105,9 +105,8 @@ Una vez levantado:
 |----------|-----|
 | Frontend | http://localhost |
 | API (docs) | http://localhost:8000/docs |
-| API (redoc) | http://localhost:8000/redoc |
 
-> Los embeddings de los ~500 productos se generan en segundo plano al arranque. La búsqueda semántica estará disponible una vez completado este proceso (puede tardar algunos minutos por los rate limits de la API de Google).
+> Los embeddings de los productos se generan en segundo plano al arranque. La búsqueda semántica estará disponible una vez completado este proceso (puede tardar algunos minutos por los rate limits de la API de Google).
 
 ## API
 
@@ -129,8 +128,7 @@ Búsqueda semántica de productos por descripción en lenguaje natural.
 **Body:**
 ```json
 {
-  "query": "cable de red cat6",
-  "top_k": 5
+  "query": "cable de red cat6"
 }
 ```
 
@@ -178,63 +176,22 @@ Genera recomendaciones de productos para un cliente usando filtrado colaborativo
 
 ## Cómo funciona
 
-### Búsqueda semántica
+### Búsqueda semántica con modelo Gemini
 
 1. Al iniciar, los productos se vectorizan con `models/gemini-embedding-2` y se almacenan en PostgreSQL como arrays JSON.
 2. Cuando el usuario escribe una consulta, esta también se vectoriza con el mismo modelo.
-3. Se calcula la **similitud coseno** entre el vector de la consulta y todos los vectores de productos.
+3. Se calcula la similitud coseno entre el vector de la consulta y todos los vectores de productos.
 4. Se devuelven los 5 productos con mayor similitud.
 
-La generación de embeddings usa lotes de 5 productos con pausas de 6 segundos entre lotes y backoff exponencial (desde 15s) para manejar los rate limits de la API.
+La generación de embeddings usa lotes de 5 productos con pausas de 6 segundos entre lotes y reintentos exponencial (desde 15s) para manejar los rate limits de la API.
 
-### Recomendaciones por filtrado colaborativo
+### Sugerencia de productos
 
-1. Se identifican todos los productos que el cliente objetivo ha comprado.
-2. Se buscan **clientes similares**: aquellos que compraron al menos un producto en común.
+1. Se identifican todos los productos que el cliente ingresado ha comprado.
+2. Se buscan clientes similares: aquellos que compraron al menos un producto en común.
 3. Se cuentan cuántos de esos clientes similares compraron cada producto que el objetivo aún no tiene.
 4. Se devuelven los 10 productos más frecuentes entre los clientes similares.
 
-## Formato de los archivos de datos
-
-### `productos.xlsx`
-
-| Columna | Descripción |
-|---------|-------------|
-| `PLU` | Código único del producto |
-| `Descripcion` | Nombre/descripción del producto |
-| `Proveedor` | Nombre del proveedor |
-
-### `pedidos.xlsx`
-
-| Columna | Descripción |
-|---------|-------------|
-| `NitCli` | NIT del cliente |
-| `Refer` | Referencia/PLU del producto |
-| `Cantidad` | Unidades pedidas |
-| `ValorTotal` | Valor total del pedido |
-| `Estado` | Estado del pedido |
-
-## Desarrollo local (sin Docker)
-
-```bash
-# Base de datos
-docker run -d \
-  --name electroai-db \
-  -e POSTGRES_USER=electroai \
-  -e POSTGRES_PASSWORD=electroai_pass \
-  -e POSTGRES_DB=electroai_db \
-  -p 5432:5432 \
-  postgres:15-alpine
-
-# Backend
-cd api
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-
-# Frontend (cualquier servidor estático)
-cd frontend
-npx serve .
-```
 
 ## Variables de entorno de referencia
 
@@ -248,4 +205,4 @@ npx serve .
 | `POSTGRES_DB` | Nombre de la base de datos | Si |
 | `POSTGRES_HOST` | Host de PostgreSQL | Si |
 | `POSTGRES_PORT` | Puerto de PostgreSQL | No (default: 5432) |
-| `DATA_PATH` | Ruta a los archivos Excel | No (default: /app/data) |
+| `DATA_PATH` | Ruta a los archivos Excel | Si |
