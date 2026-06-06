@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ElectroAI</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header>
+<h1>ElectroAI</h1>
+</header>
+
+<main>
+
+<div class="card">
+    <h2>Buscar Producto</h2>
+    <div class="input-row">
+    <input type="text" id="searchInput" placeholder="Ej: cable de red, tomacorriente, breaker..." />
+    <button id="searchBtn" onclick="searchProducts()">Buscar</button>
+    </div>
+    <div id="searchError" class="error"></div>
+    <div id="searchResults" class="results"></div>
+</div>
+
+<div class="card">
+    <h2>Venta Sugerida por Cliente</h2>
+    <div class="input-row">
+    <select id="clientSelect">
+        <option value="">Cargando clientes...</option>
+    </select>
+    <button id="suggestBtn" onclick="getSuggested()" disabled>Ver sugerencias</button>
+    </div>
+    <div id="suggestError" class="error"></div>
+    <div id="suggestResults" class="results"></div>
+</div>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

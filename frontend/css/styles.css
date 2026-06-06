@@ -1,0 +1,137 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: 'Segoe UI', sans-serif;
+background: #f0f2f5;
+color: #1a1a2e;
+min-height: 100vh;
+}
+
+header {
+background: #1a1a2e;
+color: white;
+padding: 20px 40px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+header h1 { font-size: 1.4rem; font-weight: 600; }
+header span { font-size: 1.6rem; }
+
+main {
+max-width: 900px;
+margin: 40px auto;
+padding: 0 20px;
+display: flex;
+flex-direction: column;
+gap: 32px;
+}
+
+.card {
+background: white;
+border-radius: 12px;
+padding: 28px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.card h2 {
+font-size: 1rem;
+font-weight: 600;
+color: #555;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+margin-bottom: 20px;
+}
+
+.input-row {
+display: flex;
+gap: 10px;
+}
+
+input[type="text"], select {
+flex: 1;
+padding: 10px 14px;
+border: 1px solid #ddd;
+border-radius: 8px;
+font-size: 0.95rem;
+outline: none;
+transition: border-color 0.2s;
+}
+
+input[type="text"]:focus, select:focus {
+border-color: #4f6ef7;
+}
+
+button {
+padding: 10px 22px;
+background: #1a1a2e;
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 0.95rem;
+cursor: pointer;
+transition: background 0.2s;
+white-space: nowrap;
+}
+
+button:hover { background: #2d2d4e; }
+button:disabled { background: #aaa; cursor: default; }
+
+.results { margin-top: 20px; }
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.9rem;
+}
+
+th {
+text-align: left;
+padding: 10px 12px;
+background: #f7f8fa;
+color: #888;
+font-weight: 600;
+font-size: 0.78rem;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+border-bottom: 1px solid #eee;
+}
+
+td {
+padding: 10px 12px;
+border-bottom: 1px solid #f0f0f0;
+color: #333;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafbff; }
+
+.badge {
+display: inline-block;
+background: #eef0ff;
+color: #4f6ef7;
+padding: 2px 8px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 600;
+}
+
+.meta {
+font-size: 0.85rem;
+color: #888;
+margin-bottom: 14px;
+}
+
+.empty {
+text-align: center;
+padding: 30px;
+color: #aaa;
+font-size: 0.9rem;
+}
+
+.error {
+color: #e53e3e;
+font-size: 0.88rem;
+margin-top: 10px;
+}
